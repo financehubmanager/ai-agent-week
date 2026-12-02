@@ -85,4 +85,10 @@ Referensi hanya dibaca, TIDAK PERNAH disalin (teks/kode/gambar entry lain = disk
 
 ## 7. Hasil check / status
 
-*(diisi setelah langkah bundle + check)*
+- **Check lokal (kit, `makefun check --kit . --repo <repo> --transcripts transcripts-ai-agent-week.tar.gz`, run 2 Des 03:47 WIB, receipt 2026-12-02T03:47:45Z): 13 passed, 1 failed, 5 skipped, 5 checked at submission.**
+- **FAIL awal `thinking_reproduces` (24,7%, butuh 30%) — DIPERBAIKI:** penyebab = file `SIM_JUDGE_REPORT.md.json` (366 baris, ditulis otomatis oleh skrip sim-judge, tanpa bukti penulisan agen) ikut ter-commit. Perbaikan: file dihapus dari repo (laporan sim-judge tetap ada sebagai `.md`); check ulang → `thinking_reproduces` **PASS 52,1%** (109/209 baris, entrypoint main.py 9 authored lines).
+- **FAIL tersisa `thinking_priced` — BLOKIR YANG DIKENAL, bukan kegagalan build:** 0 usage rows pada 2 sesi Muse app; rows baru tertulis di database Muse setelah run subagent ini selesai. Top-level (agen utama) menjalankan SELECT usage + bundle ulang dengan `--muse-usage` + submit. Bundle saat ini: `~/workspace/makefun/transcripts-ai-agent-week.tar.gz` (384.871 byte, sha256 `5db113cc2e54915f58dfbbd57fdb4b46605bf9bec22d454c83e2d0bd6f8db47a`) — TANPA usage rows, harus di-bundle ulang sebelum submit.
+- **Pass lain:** competition_open, snapshot (7 file, 28.679 byte), license_osi (MIT), entrypoint (main.py → python3.13), transcripts_present (2 sesi), transcripts_recorded, thinking_wellformed (250 pesan), thinking_in_window, thinking_turns (88 turns), thinking_revised (main.py dari 2 pesan), transcripts_run_record, thinking_own_work.
+- **At submission (dicek situs saat submit):** repo_public (repo SUDAH publik), repo_owner (`.makefun/owner.json` ter-commit + ter-push), repo_created_after_open (repo dibuat 2026-12-02T03:44:23Z, setelah bounty dibuka 2026-12-01T14:01:18Z), commit_in_repo (submit commit HEAD remote — lihat laporan akhir), duplicate_snapshot (karya sendiri).
+- **Repo GitHub:** https://github.com/financehubmanager/ai-agent-week (publik; About: deskripsi + homepage bounty + topics makefun,ai-agents,bounties, ter-set 200).
+- **Status akhir: SIAP SUBMIT** (menunggu top-level: SELECT usage → re-bundle → submit). TIDAK submit sendiri sesuai instruksi.
